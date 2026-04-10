@@ -1,9 +1,9 @@
 interface PersistenceAdapter<T> {
-	save<K = T>(data: T | K): Promise<K>;
-	findOne<K = T>(query: Partial<T>): Promise<K>;
-	findMany<K = T>(query?: Partial<T>): Promise<K[]>;
-	update<K = T>(query: Partial<T>, data: K): Promise<K>;
-	delete(query: Partial<T>): Promise<void>;
+	save<K = T>(data: K): Promise<K>;
+	findOne<K = T>(query: K): Promise<K>;
+	findMany<K = T>(query?: K): Promise<K[]>;
+	update<K = T>(query: K, data: K): Promise<K>;
+	delete<K = T>(query: K): Promise<void>;
 }
 
 interface PersistenceConnection<Conn> {
@@ -17,11 +17,11 @@ abstract class AbstractPersistenceAdapter<T, Conn>
 {
 	constructor(protected readonly connection: PersistenceConnection<Conn>) {}
 
-	abstract save<K = T>(data: T | K): Promise<K>;
-	abstract findOne<K = T>(query: Partial<T>): Promise<K>;
-	abstract findMany<K = T>(query?: Partial<T>): Promise<K[]>;
-	abstract update<K = T>(query: Partial<T>, data: K): Promise<K>;
-	abstract delete(query: Partial<T>): Promise<void>;
+	abstract save<K = T>(data: K): Promise<K>;
+	abstract findOne<K = T>(query: K): Promise<K>;
+	abstract findMany<K = T>(query?: K): Promise<K[]>;
+	abstract update<K = T>(query: K, data: K): Promise<K>;
+	abstract delete<K = T>(query: K): Promise<void>;
 }
 
 export type {
