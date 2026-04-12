@@ -1,11 +1,11 @@
-interface UseCase<Input, Output> {
-	execute(data: Input): Promise<Output>;
+interface IUseCase<Input, Output> {
+	execute(input: Input): Promise<Output>;
 }
 
 abstract class AbstractUseCase<Input, Output>
-	implements UseCase<Input, Output>
+	implements IUseCase<Input, Output>
 {
-	abstract execute(data: Input): Promise<Output>;
+	abstract execute(input: Input): Promise<Output>;
 }
 
-export type { AbstractUseCase, UseCase };
+export { AbstractUseCase, type IUseCase };
