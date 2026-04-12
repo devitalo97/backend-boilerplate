@@ -1,11 +1,13 @@
-import type { EventInterface } from "@/core/event/event.interface.js";
+import type { EventInterface } from "@/core/domain/@shared/event.interface.js";
 
-interface EventDispatcherInterface<T extends EventInterface<T>> {
-	dispatch(data: T): Promise<void>;
+interface IEventDispatcher<Input extends EventInterface<Input>> {
+	dispatch(input: Input): Promise<void>;
 }
 
-export abstract class AbstractEventDispatcher<T extends EventInterface<T>>
-	implements EventDispatcherInterface<T>
+abstract class AbstractEventDispatcher<Input extends EventInterface<Input>>
+	implements IEventDispatcher<Input>
 {
-	abstract dispatch(data: T): Promise<void>;
+	abstract dispatch(input: Input): Promise<void>;
 }
+
+export { AbstractEventDispatcher, type IEventDispatcher };

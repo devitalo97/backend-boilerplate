@@ -1,11 +1,13 @@
-import type { EventInterface } from "@/core/event/event.interface.js";
+import type { EventInterface } from "@/core/domain/@shared/event.interface.js";
 
-interface EventProcessorInterface<T extends EventInterface<T>> {
-	process(data: T): Promise<void>;
+interface IEventProcessor<Input extends EventInterface<Input>> {
+	process(input: Input): Promise<void>;
 }
 
-export abstract class AbstractEventProcessor<T extends EventInterface<T>>
-	implements EventProcessorInterface<T>
+abstract class AbstractEventProcessor<Input extends EventInterface<Input>>
+	implements IEventProcessor<Input>
 {
-	abstract process(data: T): Promise<void>;
+	abstract process(input: Input): Promise<void>;
 }
+
+export { AbstractEventProcessor, type IEventProcessor };
