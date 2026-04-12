@@ -1,11 +1,11 @@
-interface Controller<Input, Output> {
-	handle(data: Input): Promise<Output>;
+interface IController<Invoke extends unknown[]> {
+	invoke(...invoke: Invoke): Promise<void>;
 }
 
-abstract class AbstractController<Input, Output>
-	implements Controller<Input, Output>
+abstract class AbstractController<Invoke extends unknown[]>
+	implements IController<Invoke>
 {
-	abstract handle(data: Input): Promise<Output>;
+	abstract invoke(...invoke: Invoke): Promise<void>;
 }
 
-export type { AbstractController, Controller };
+export { AbstractController, type IController };
