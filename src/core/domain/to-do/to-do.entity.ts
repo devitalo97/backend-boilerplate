@@ -1,4 +1,4 @@
-type ToDoState = Readonly<{
+type ToDoData = Readonly<{
 	id: string;
 	description: string;
 	created_at: number;
@@ -13,7 +13,7 @@ class ToDo {
 	private updated_at: number;
 	private items: string[];
 
-	constructor(data: ToDoState) {
+	constructor(data: ToDoData) {
 		this.id = data.id;
 		this.description = data.description;
 		this.items = [...data.items];
@@ -22,7 +22,7 @@ class ToDo {
 	}
 
 	static create(
-		data: Pick<ToDoState, "id" | "description" | "items">,
+		data: Pick<ToDoData, "id" | "description" | "items">,
 		timestamp: number,
 	): ToDo {
 		return new ToDo({
@@ -34,7 +34,7 @@ class ToDo {
 		});
 	}
 
-	static restore(data: ToDoState): ToDo {
+	static restore(data: ToDoData): ToDo {
 		return new ToDo(data);
 	}
 
@@ -68,7 +68,7 @@ class ToDo {
 		return Object.freeze([...this.items]);
 	}
 
-	public toState(): ToDoState {
+	public toState(): ToDoData {
 		return {
 			id: this.id,
 			description: this.description,
@@ -79,4 +79,4 @@ class ToDo {
 	}
 }
 
-export { ToDo, type ToDoState };
+export { ToDo, type ToDoData };
