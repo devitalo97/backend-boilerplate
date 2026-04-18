@@ -28,7 +28,7 @@ class ToDoCreateUseCase implements IToDoCreateUseCase {
 			{
 				id,
 				description: data.description,
-				items: data.items,
+				tasks: data.tasks,
 			},
 			timestamp,
 		);
@@ -40,8 +40,8 @@ class ToDoCreateUseCase implements IToDoCreateUseCase {
 		const output: ToDoCreateOutputDTO = {
 			id,
 			description: state.description,
-			items: state.items,
-			created_at: state.created_at,
+			tasks: state.tasks,
+			createdAt: state.createdAt,
 		};
 
 		return output;
