@@ -1,26 +1,21 @@
+import { Entity, type EntityData } from "../@shared/entity.js";
 import { Task, type TaskData } from "./task.entity.js";
 
-type ToDoData = Readonly<{
-	id: string;
-	description: string;
-	createdAt: number;
-	updatedAt: number;
-	tasks: TaskData[];
-}>;
+type ToDoData = Readonly<
+	EntityData & {
+		description: string;
+		tasks: TaskData[];
+	}
+>;
 
-class ToDo {
-	private readonly _id: string;
-	private readonly _createdAt: number;
+class ToDo extends Entity {
 	private _description: string;
-	private _updatedAt: number;
 	private _tasks: Task[];
 
 	constructor(data: ToDoData) {
-		this._id = data.id;
+		super(data.id, data.createdAt, data.updatedAt);
 		this._description = data.description;
 		this._tasks = data.tasks.map((task) => Task.restore(task));
-		this._createdAt = data.createdAt;
-		this._updatedAt = data.updatedAt;
 	}
 
 	static create(
@@ -58,28 +53,12 @@ class ToDo {
 		}
 	}
 
-	private refreshUpdatedAt(timestamp: number): void {
-		this._updatedAt = timestamp;
-	}
-
-	get id(): string {
-		return this._id;
-	}
-
 	get description(): string {
 		return this._description;
 	}
 
 	get tasks(): readonly Task[] {
 		return Object.freeze([...this._tasks]);
-	}
-
-	get createdAt(): number {
-		return this._createdAt;
-	}
-
-	get updatedAt(): number {
-		return this._updatedAt;
 	}
 
 	public toState(): ToDoData {

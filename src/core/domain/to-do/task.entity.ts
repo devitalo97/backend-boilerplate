@@ -1,27 +1,23 @@
-type TaskData = Readonly<{
-	id: string;
-	title: string;
-	description: string;
-	createdAt: number;
-	updatedAt: number;
-	isDone: boolean;
-}>;
+import { Entity, type EntityData } from "../@shared/entity.js";
 
-class Task {
-	private readonly _id: string;
-	private readonly _createdAt: number;
+type TaskData = Readonly<
+	EntityData & {
+		title: string;
+		description: string;
+		isDone: boolean;
+	}
+>;
+
+class Task extends Entity {
 	private _title: string;
 	private _description: string;
-	private _updatedAt: number;
 	private _isDone: boolean;
 
 	constructor(data: TaskData) {
-		this._id = data.id;
+		super(data.id, data.createdAt, data.updatedAt);
 		this._title = data.title;
 		this._description = data.description;
 		this._isDone = data.isDone;
-		this._createdAt = data.createdAt;
-		this._updatedAt = data.updatedAt;
 	}
 
 	static create(
@@ -40,10 +36,6 @@ class Task {
 
 	static restore(data: TaskData): Task {
 		return new Task(data);
-	}
-
-	private refreshUpdatedAt(timestamp: number): void {
-		this._updatedAt = timestamp;
 	}
 
 	public changeDescription(description: string, timestamp: number): void {
@@ -72,10 +64,6 @@ class Task {
 		};
 	}
 
-	get id(): string {
-		return this._id;
-	}
-
 	get title(): string {
 		return this._title;
 	}
@@ -86,14 +74,6 @@ class Task {
 
 	get isDone(): boolean {
 		return this._isDone;
-	}
-
-	get createdAt(): number {
-		return this._createdAt;
-	}
-
-	get updatedAt(): number {
-		return this._updatedAt;
 	}
 }
 
