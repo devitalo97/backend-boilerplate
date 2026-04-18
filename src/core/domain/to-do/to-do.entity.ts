@@ -1,9 +1,11 @@
+import { Task, type TaskData } from "./task.entity.js";
+
 type ToDoData = Readonly<{
 	id: string;
 	description: string;
 	createdAt: number;
 	updatedAt: number;
-	items: string[];
+	tasks: TaskData[];
 }>;
 
 class ToDo {
@@ -11,24 +13,24 @@ class ToDo {
 	private readonly _createdAt: number;
 	private _description: string;
 	private _updatedAt: number;
-	private _items: string[];
+	private _tasks: Task[];
 
 	constructor(data: ToDoData) {
 		this._id = data.id;
 		this._description = data.description;
-		this._items = [...data.items];
+		this._tasks = data.tasks.map((task) => Task.restore(task));
 		this._createdAt = data.createdAt;
 		this._updatedAt = data.updatedAt;
 	}
 
 	static create(
-		data: Pick<ToDoData, "id" | "description" | "items">,
+		data: Pick<ToDoData, "id" | "description" | "tasks">,
 		timestamp: number,
 	): ToDo {
 		return new ToDo({
 			id: data.id,
 			description: data.description,
-			items: data.items,
+			tasks: data.tasks,
 			createdAt: timestamp,
 			updatedAt: timestamp,
 		});
@@ -43,15 +45,15 @@ class ToDo {
 		this.refreshUpdatedAt(timestamp);
 	}
 
-	public addItem(item: string, timestamp: number): void {
-		this._items.push(item);
+	public addItem(item: Task, timestamp: number): void {
+		this._tasks.push(item);
 		this.refreshUpdatedAt(timestamp);
 	}
 
-	public removeItem(item: string, timestamp: number): void {
-		const index = this._items.indexOf(item);
+	public removeItem(item: Task, timestamp: number): void {
+		const index = this._tasks.indexOf(item);
 		if (index > -1) {
-			this._items.splice(index, 1);
+			this._tasks.splice(index, 1);
 			this.refreshUpdatedAt(timestamp);
 		}
 	}
@@ -68,8 +70,8 @@ class ToDo {
 		return this._description;
 	}
 
-	get items(): readonly string[] {
-		return Object.freeze([...this._items]);
+	get tasks(): readonly Task[] {
+		return Object.freeze([...this._tasks]);
 	}
 
 	get createdAt(): number {
@@ -86,7 +88,7 @@ class ToDo {
 			description: this._description,
 			createdAt: this._createdAt,
 			updatedAt: this._updatedAt,
-			items: [...this._items],
+			tasks: this._tasks.map((task) => task.toState()),
 		};
 	}
 }
