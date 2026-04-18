@@ -7,7 +7,13 @@ import type {
 class ToDoCreateValidator implements IToDoCreateValidator {
 	private schema = z.object({
 		description: z.string(),
-		items: z.array(z.string()),
+		tasks: z.array(
+			z.object({
+				title: z.string(),
+				description: z.string(),
+				done: z.boolean(),
+			}),
+		),
 	});
 
 	validate(input: ToDoCreateInputDTO): void {

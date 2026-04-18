@@ -1,13 +1,27 @@
 import type { AbstractUseCase } from "@/core/application/@shared/use-case.interface.js";
 import type { IValidator } from "@/core/application/@shared/validator.interface.js";
-import type { TaskData } from "@/core/domain/to-do/task.entity.js";
 
-type ToDoCreateInputDTO = { description: string; tasks: TaskData[] };
+type ToDoCreateInputDTO = {
+	description: string;
+	tasks: {
+		title: string;
+		description: string;
+		done: boolean;
+	}[];
+};
 type ToDoCreateOutputDTO = {
 	id: string;
 	description: string;
-	tasks: TaskData[];
+	tasks: {
+		id: string;
+		title: string;
+		description: string;
+		done: boolean;
+		createdAt: number;
+		updatedAt: number;
+	}[];
 	createdAt: number;
+	updatedAt: number;
 };
 
 interface IToDoCreateValidator extends IValidator<ToDoCreateInputDTO> {}

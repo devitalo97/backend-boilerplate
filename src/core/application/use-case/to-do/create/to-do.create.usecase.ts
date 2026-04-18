@@ -1,4 +1,5 @@
 import type { IIDProvider } from "@/core/application/@shared/id.provider.interface.js";
+import { Task } from "@/core/domain/to-do/task.entity.js";
 import { ToDo } from "@/core/domain/to-do/to-do.entity.js";
 import type { IToDoRepository } from "@/core/domain/to-do/to-do.repository.interface.js";
 import type { IDateProvider } from "../../../@shared/date.provider.interface.js";
@@ -28,21 +29,28 @@ class ToDoCreateUseCase implements IToDoCreateUseCase {
 			{
 				id,
 				description: data.description,
-				tasks: data.tasks,
+				tasks: [],
 			},
 			timestamp,
 		);
+
+		for (const task of data.tasks) {
+			const timestamp = this.dateProvider.now();
+
+			entity.addItem(
+				Task.create(
+					Object.assign(task, { id: this.idProvider.generate() }),
+					timestamp,
+				),
+				timestamp,
+			);
+		}
 
 		const state = entity.toState();
 
 		await this.repository.create(state);
 
-		const output: ToDoCreateOutputDTO = {
-			id,
-			description: state.description,
-			tasks: state.tasks,
-			createdAt: state.createdAt,
-		};
+		const output: ToDoCreateOutputDTO = state;
 
 		return output;
 	}
