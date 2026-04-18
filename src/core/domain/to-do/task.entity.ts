@@ -4,30 +4,30 @@ type TaskData = EntityData &
 	Readonly<{
 		title: string;
 		description: string;
-		isDone: boolean;
+		done: boolean;
 	}>;
 
 class Task extends Entity {
 	private _title: string;
 	private _description: string;
-	private _isDone: boolean;
+	private _done: boolean;
 
 	constructor(data: TaskData) {
 		super(data.id, data.createdAt, data?.updatedAt);
 		this._title = data.title;
 		this._description = data.description;
-		this._isDone = data.isDone;
+		this._done = data.done;
 	}
 
 	static create(
-		data: Pick<TaskData, "id" | "title" | "description" | "isDone">,
+		data: Pick<TaskData, "id" | "title" | "description" | "done">,
 		timestamp: number,
 	): Task {
 		return new Task({
 			id: data.id,
 			title: data.title,
 			description: data.description,
-			isDone: data.isDone,
+			done: data.done,
 			createdAt: timestamp,
 			updatedAt: timestamp,
 		});
@@ -43,12 +43,12 @@ class Task extends Entity {
 	}
 
 	public done(timestamp: number): void {
-		this._isDone = true;
+		this._done = true;
 		this.refreshUpdatedAt(timestamp);
 	}
 
 	public undone(timestamp: number): void {
-		this._isDone = false;
+		this._done = false;
 		this.refreshUpdatedAt(timestamp);
 	}
 
@@ -57,7 +57,7 @@ class Task extends Entity {
 			id: this._id,
 			title: this._title,
 			description: this._description,
-			isDone: this._isDone,
+			done: this._done,
 			createdAt: this._createdAt,
 			updatedAt: this._updatedAt,
 		};
@@ -72,7 +72,7 @@ class Task extends Entity {
 	}
 
 	get isDone(): boolean {
-		return this._isDone;
+		return this._done;
 	}
 }
 
