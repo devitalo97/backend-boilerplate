@@ -14,7 +14,7 @@ class Task extends Entity {
 	private _isDone: boolean;
 
 	constructor(data: TaskData) {
-		super(data.id, data.createdAt, data.updatedAt);
+		super(data.id, data.createdAt, data?.updatedAt);
 		this._title = data.title;
 		this._description = data.description;
 		this._isDone = data.isDone;
