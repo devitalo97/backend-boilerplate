@@ -50,9 +50,7 @@ class ToDoCreateUseCase implements IToDoCreateUseCase {
 
 		await this.repository.create(state);
 
-		const output: ToDoCreateOutputDTO = state;
-
-		return output;
+		return state;
 	}
 }
 
