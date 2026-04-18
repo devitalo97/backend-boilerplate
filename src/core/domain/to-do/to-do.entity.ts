@@ -1,24 +1,24 @@
 type ToDoData = Readonly<{
 	id: string;
 	description: string;
-	created_at: number;
-	updated_at: number;
+	createdAt: number;
+	updatedAt: number;
 	items: string[];
 }>;
 
 class ToDo {
-	private readonly id: string;
-	private readonly created_at: number;
-	private description: string;
-	private updated_at: number;
-	private items: string[];
+	private readonly _id: string;
+	private readonly _createdAt: number;
+	private _description: string;
+	private _updatedAt: number;
+	private _items: string[];
 
 	constructor(data: ToDoData) {
-		this.id = data.id;
-		this.description = data.description;
-		this.items = [...data.items];
-		this.created_at = data.created_at;
-		this.updated_at = data.updated_at;
+		this._id = data.id;
+		this._description = data.description;
+		this._items = [...data.items];
+		this._createdAt = data.createdAt;
+		this._updatedAt = data.updatedAt;
 	}
 
 	static create(
@@ -29,8 +29,8 @@ class ToDo {
 			id: data.id,
 			description: data.description,
 			items: data.items,
-			created_at: timestamp,
-			updated_at: timestamp,
+			createdAt: timestamp,
+			updatedAt: timestamp,
 		});
 	}
 
@@ -39,42 +39,54 @@ class ToDo {
 	}
 
 	public changeDescription(description: string, timestamp: number): void {
-		this.description = description;
-		this.refreshTimestamp(timestamp);
+		this._description = description;
+		this.refreshUpdatedAt(timestamp);
 	}
 
 	public addItem(item: string, timestamp: number): void {
-		this.items.push(item);
-		this.refreshTimestamp(timestamp);
+		this._items.push(item);
+		this.refreshUpdatedAt(timestamp);
 	}
 
 	public removeItem(item: string, timestamp: number): void {
-		const index = this.items.indexOf(item);
+		const index = this._items.indexOf(item);
 		if (index > -1) {
-			this.items.splice(index, 1);
-			this.refreshTimestamp(timestamp);
+			this._items.splice(index, 1);
+			this.refreshUpdatedAt(timestamp);
 		}
 	}
 
-	private refreshTimestamp(timestamp: number): void {
-		this.updated_at = timestamp;
+	private refreshUpdatedAt(timestamp: number): void {
+		this._updatedAt = timestamp;
 	}
 
-	get getId(): string {
-		return this.id;
+	get id(): string {
+		return this._id;
 	}
 
-	get getItems(): readonly string[] {
-		return Object.freeze([...this.items]);
+	get description(): string {
+		return this._description;
+	}
+
+	get items(): readonly string[] {
+		return Object.freeze([...this._items]);
+	}
+
+	get createdAt(): number {
+		return this._createdAt;
+	}
+
+	get updatedAt(): number {
+		return this._updatedAt;
 	}
 
 	public toState(): ToDoData {
 		return {
-			id: this.id,
-			description: this.description,
-			created_at: this.created_at,
-			updated_at: this.updated_at,
-			items: [...this.items],
+			id: this._id,
+			description: this._description,
+			createdAt: this._createdAt,
+			updatedAt: this._updatedAt,
+			items: [...this._items],
 		};
 	}
 }
