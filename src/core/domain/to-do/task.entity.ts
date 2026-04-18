@@ -1,12 +1,11 @@
 import { Entity, type EntityData } from "../@shared/entity.js";
 
-type TaskData = Readonly<
-	EntityData & {
+type TaskData = EntityData &
+	Readonly<{
 		title: string;
 		description: string;
 		isDone: boolean;
-	}
->;
+	}>;
 
 class Task extends Entity {
 	private _title: string;
