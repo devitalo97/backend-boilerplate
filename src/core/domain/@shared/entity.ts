@@ -1,15 +1,15 @@
 type EntityData = Readonly<{
 	id: string;
 	createdAt: number;
-	updatedAt: number;
+	updatedAt?: number | undefined;
 }>;
 
 class Entity {
 	protected readonly _id: string;
 	protected readonly _createdAt: number;
-	protected _updatedAt: number;
+	protected _updatedAt: number | undefined;
 
-	constructor(id: string, createdAt: number, updatedAt: number) {
+	constructor(id: string, createdAt: number, updatedAt?: number) {
 		this._id = id;
 		this._createdAt = createdAt;
 		this._updatedAt = updatedAt;
@@ -23,7 +23,7 @@ class Entity {
 		return this._createdAt;
 	}
 
-	get updatedAt(): number {
+	get updatedAt(): number | undefined {
 		return this._updatedAt;
 	}
 
