@@ -12,7 +12,7 @@ class ToDo extends Entity {
 	private _tasks: Task[];
 
 	constructor(data: ToDoData) {
-		super(data.id, data.createdAt, data?.updatedAt);
+		super(data.id, data.createdAt, data.updatedAt);
 		this._description = data.description;
 		this._tasks = data.tasks.map((task) => Task.restore(task));
 	}
