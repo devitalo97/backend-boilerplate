@@ -1,4 +1,8 @@
-import type { IToDoCreateUseCase } from "@/core/application/use-case/to-do/create/to-do.create.usecase.types.js";
+import type {
+	IToDoCreateUseCase,
+	ToDoCreateUseCaseInputDTO,
+	ToDoCreateUseCaseOutputDTO,
+} from "@/core/application/use-case/to-do/create/to-do.create.usecase.types.js";
 import {
 	Controller,
 	type ControllerHandleInputDTO,
@@ -10,15 +14,10 @@ class ToDoCreateController extends Controller {
 		super();
 	}
 	async handle(
-		input: ControllerHandleInputDTO,
-	): Promise<ControllerHandleOutputDTO> {
+		input: ControllerHandleInputDTO<ToDoCreateUseCaseInputDTO>,
+	): Promise<ControllerHandleOutputDTO<ToDoCreateUseCaseOutputDTO>> {
 		const { body } = input;
-		const output = await this.usecase.execute(
-			body as {
-				description: string;
-				tasks: { title: string; description: string; done: boolean }[];
-			},
-		);
+		const output = await this.usecase.execute(body);
 		return output;
 	}
 }
