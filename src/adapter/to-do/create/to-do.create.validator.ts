@@ -1,4 +1,5 @@
 import z from "zod";
+import { AdapterError } from "@/adapter/@shared/adapter.error.js";
 import type {
 	IToDoCreateValidator,
 	ToDoCreateInputDTO,
@@ -17,7 +18,16 @@ class ToDoCreateValidator implements IToDoCreateValidator {
 	});
 
 	validate(input: ToDoCreateInputDTO): void {
-		this.schema.parse(input);
+		const result = this.schema.safeParse(input);
+		if (!result.success) {
+			throw new AdapterError("Invalid input data during validation", {
+				component: "ToDoCreateValidator",
+				issues: result.error.issues.map((issue) => ({
+					message: issue.message,
+					path: issue.path,
+				})),
+			});
+		}
 	}
 }
 
