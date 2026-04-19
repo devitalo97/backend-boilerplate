@@ -1,7 +1,7 @@
 import type { AbstractUseCase } from "@/core/application/@shared/use-case.interface.js";
 import type { IValidator } from "@/core/application/@shared/validator.interface.js";
 
-type ToDoCreateInputDTO = {
+type InputDTO = {
 	description: string;
 	tasks: {
 		title: string;
@@ -9,7 +9,7 @@ type ToDoCreateInputDTO = {
 		done: boolean;
 	}[];
 };
-type ToDoCreateOutputDTO = {
+type OutputDTO = {
 	id: string;
 	description: string;
 	tasks: {
@@ -24,14 +24,13 @@ type ToDoCreateOutputDTO = {
 	updatedAt: number;
 };
 
-interface IToDoCreateValidator extends IValidator<ToDoCreateInputDTO> {}
+interface ICreateValidator extends IValidator<InputDTO> {}
 
-interface IToDoCreateUseCase
-	extends AbstractUseCase<ToDoCreateInputDTO, ToDoCreateOutputDTO> {}
+interface ICreateUseCase extends AbstractUseCase<InputDTO, OutputDTO> {}
 
 export type {
-	IToDoCreateUseCase,
-	IToDoCreateValidator,
-	ToDoCreateInputDTO,
-	ToDoCreateOutputDTO,
+	ICreateUseCase as IToDoCreateUseCase,
+	ICreateValidator as IToDoCreateValidator,
+	InputDTO as ToDoCreateUseCaseInputDTO,
+	OutputDTO as ToDoCreateUseCaseOutputDTO,
 };
