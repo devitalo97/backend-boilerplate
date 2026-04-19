@@ -14,7 +14,10 @@ class ToDoCreateController extends Controller {
 	): Promise<ControllerHandleOutputDTO> {
 		const { body } = input;
 		const output = await this.usecase.execute(
-			body as { description: string; items: string[] },
+			body as {
+				description: string;
+				tasks: { title: string; description: string; done: boolean }[];
+			},
 		);
 		return output;
 	}
