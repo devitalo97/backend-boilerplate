@@ -2,7 +2,7 @@ import z from "zod";
 import { AdapterError } from "@/adapter/@shared/adapter.error.js";
 import type {
 	IToDoCreateValidator,
-	ToDoCreateInputDTO,
+	ToDoCreateUseCaseInputDTO,
 } from "@/core/application/use-case/to-do/create/to-do.create.usecase.types.js";
 
 class ToDoCreateValidator implements IToDoCreateValidator {
@@ -17,7 +17,7 @@ class ToDoCreateValidator implements IToDoCreateValidator {
 		),
 	});
 
-	validate(input: ToDoCreateInputDTO): void {
+	validate(input: ToDoCreateUseCaseInputDTO): void {
 		const result = this.schema.safeParse(input);
 		if (!result.success) {
 			throw new AdapterError("Invalid input data during validation", {
