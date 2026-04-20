@@ -4,17 +4,13 @@ import { AbstractController } from "@/core/application/@shared/controller.interf
 import { CustomError } from "@/core/domain/@shared/error/error.interface.js";
 import { AdapterError } from "./adapter.error.js";
 
-type ControllerHandleInputDTO<
-	Body = unknown,
-	Params = unknown,
-	Query = unknown,
-> = {
+type InputDTO<Body = unknown, Params = unknown, Query = unknown> = {
 	body: Body;
 	params: Params;
 	query: Query;
 };
 
-type ControllerHandleOutputDTO<Output = unknown> = Output;
+type OutputDTO<Output = unknown> = Output;
 
 abstract class Controller extends AbstractController<
 	[FastifyRequest, FastifyReply]
@@ -58,6 +54,6 @@ abstract class Controller extends AbstractController<
 
 export {
 	Controller,
-	type ControllerHandleInputDTO,
-	type ControllerHandleOutputDTO,
+	type InputDTO as ControllerHandleInputDTO,
+	type OutputDTO as ControllerHandleOutputDTO,
 };
