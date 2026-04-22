@@ -52,6 +52,10 @@ class ToDo extends Entity {
 		}
 	}
 
+	public findTaskById(id: string): Task | null {
+		return this._tasks.find((task) => task.id === id) || null;
+	}
+
 	get description(): string {
 		return this._description;
 	}
