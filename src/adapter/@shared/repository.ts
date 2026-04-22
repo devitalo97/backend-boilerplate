@@ -33,6 +33,12 @@ class Repository<T> extends AbstractRepository<T> {
 			throw new Error("Item not found");
 		});
 	}
+
+	async findOne(query: Partial<T>): Promise<T | null> {
+		return Promise.resolve(
+			this.storage.find((item) => this.match(item, query)) || null,
+		);
+	}
 }
 
 export { Repository };
