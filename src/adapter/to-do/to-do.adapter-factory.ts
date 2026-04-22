@@ -8,6 +8,7 @@ import { DateProvider } from "../@shared/date.provider.js";
 import { IDProvider } from "../@shared/id.provider.js";
 import { ToDoCreateController } from "./create/to-do.create.controller.js";
 import { ToDoCreateValidator } from "./create/to-do.create.validator.js";
+import { ChangeTaskStatusController } from "./task.change-task-status.controller.js";
 import { ToDoRepository } from "./to-do.repository.js";
 
 interface IToDoAdapterDependencies {
@@ -32,8 +33,12 @@ class ToDoAdapterFactory
 		);
 
 		const createToDo = new ToDoCreateController(application.createToDo);
+		const changeTaskStatus = new ChangeTaskStatusController(
+			application.changeTaskStatus,
+		);
 
 		app.post("/to-do", createToDo.invoke);
+		app.patch("/to-do/:toDoId/task/:taskId/status", changeTaskStatus.invoke);
 	}
 }
 
