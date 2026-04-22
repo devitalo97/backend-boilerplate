@@ -42,13 +42,8 @@ class Task extends Entity {
 		this.refreshUpdatedAt(timestamp);
 	}
 
-	public done(timestamp: number): void {
-		this._done = true;
-		this.refreshUpdatedAt(timestamp);
-	}
-
-	public undone(timestamp: number): void {
-		this._done = false;
+	public changeStatus(done: boolean, timestamp: number): void {
+		this._done = done;
 		this.refreshUpdatedAt(timestamp);
 	}
 
