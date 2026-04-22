@@ -2,6 +2,8 @@ import type { IToDoRepository } from "@/core/domain/to-do/to-do.repository.inter
 import type { IApplicationFactory } from "../../@shared/application-factory.interface.js";
 import type { IDateProvider } from "../../@shared/date.provider.interface.js";
 import type { IIDProvider } from "../../@shared/id.provider.interface.js";
+import { ChangeTaskStatusUseCase } from "./change-task-status/task.change-task-status.use-case.js";
+import type { IChangeTaskStatusUseCase } from "./change-task-status/task.change-task-status.use-case.types.js";
 import { ToDoCreateUseCase } from "./create/to-do.create.usecase.js";
 import type {
 	IToDoCreateUseCase,
@@ -10,6 +12,7 @@ import type {
 
 interface IToDoApplication {
 	createToDo: IToDoCreateUseCase;
+	changeTaskStatus: IChangeTaskStatusUseCase;
 }
 
 interface IToDoApplicationDependencies {
@@ -33,8 +36,14 @@ class ToDoApplicationFactory implements IToDoApplicationFactory {
 			validator,
 		);
 
+		const changeTaskStatus = new ChangeTaskStatusUseCase(
+			repository,
+			dateProvider,
+		);
+
 		return {
 			createToDo,
+			changeTaskStatus,
 		};
 	}
 }
