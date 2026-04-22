@@ -6,8 +6,8 @@ import type { IDateProvider } from "../../../@shared/date.provider.interface.js"
 import type {
 	IToDoCreateUseCase,
 	IToDoCreateValidator,
-	ToDoCreateInputDTO,
-	ToDoCreateOutputDTO,
+	ToDoCreateUseCaseInputDTO,
+	ToDoCreateUseCaseOutputDTO,
 } from "./to-do.create.usecase.types.js";
 
 class ToDoCreateUseCase implements IToDoCreateUseCase {
@@ -18,7 +18,9 @@ class ToDoCreateUseCase implements IToDoCreateUseCase {
 		protected readonly validator: IToDoCreateValidator,
 	) {}
 
-	async execute(data: ToDoCreateInputDTO): Promise<ToDoCreateOutputDTO> {
+	async execute(
+		data: ToDoCreateUseCaseInputDTO,
+	): Promise<ToDoCreateUseCaseOutputDTO> {
 		this.validator.validate(data);
 
 		const id = this.idProvider.generate();
